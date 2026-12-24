@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tidekeeper — a lighthouse game you steer by breathing</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>🌊 Tidekeeper</h1>
+  <p class="tagline">Guide the boat home with your breath. Your pulse makes the storm. A blink rings the harbour bell.</p>
+  <p id="modeBadge" class="badge">connecting…</p>
+</header>
+
+<section id="consent" aria-labelledby="consentTitle">
+  <h2 id="consentTitle">Before we start</h2>
+  <p>Tidekeeper uses the <strong>Presage SmartSpectra SDK</strong> to read breathing, pulse and blinks
+     from your camera, on this device. No video is recorded, stored or uploaded by this app, and SDK
+     telemetry is switched off. The camera only runs while you play, and you can stop any time.</p>
+  <p class="fine">A wellbeing game, not a medical device. It makes no diagnosis and gives no health advice.</p>
+  <button id="startBtn" type="button">I understand — start playing</button>
+  <button id="demoNote" type="button" class="ghost" hidden>Demo mode: signals are simulated, no camera is used.</button>
+</section>
+
+<main id="game" hidden>
+  <canvas id="sea" width="960" height="540" role="img"
+    aria-label="Animated sea. The boat rises and falls with your breathing tide toward the lighthouse."></canvas>
+  <div class="hud" aria-live="polite">
+    <div><span class="label">Breathing</span><strong id="breathVal">—</strong><span class="unit">/min</span></div>
+    <div><span class="label">Pulse</span><strong id="pulseVal">—</strong><span class="unit">bpm</span></div>
+    <div><span class="label">Calm multiplier</span><strong id="multVal">1.0×</strong></div>
+    <div><span class="label">Boats home</span><strong id="scoreVal">0</strong></div>
+    <div><span class="label">Bell rings</span><strong id="bellVal">0</strong></div>
+  </div>
+  <p id="hint" class="hint">Breathe in to raise the tide, out to lower it. Line the boat up with the harbour light, then blink to ring the bell.</p>
+  <div class="controls">
+    <button id="pauseBtn" type="button">Pause</button>
+    <label><input type="checkbox" id="motionToggle"> Reduce motion</label>
+    <label><input type="checkbox" id="contrastToggle"> High contrast</label>
+  </div>
+  <p class="fine">No camera handy? Arrow keys ↑ ↓ also move the tide, Space rings the bell. The game never requires a wearable or a login.</p>
+</main>
+
+<footer>
+  <p>Built for the Presage SmartSpectra SDK Challenge: Round Two. Signals: breathing rate + chest trace,
+     pulse rate, HRV and blinking, via <code>@smartspectra/node-sdk</code>.</p>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>

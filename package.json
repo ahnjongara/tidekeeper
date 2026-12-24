@@ -1,0 +1,18 @@
+{
+  "description": "A hands-free lighthouse game steered by live breathing, pulse and blinks from the Presage SmartSpectra SDK.",
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "MIT",
+  "name": "tidekeeper",
+  "optionalDependencies": {
+    "@smartspectra/node-sdk": "^3.5.0"
+  },
+  "scripts": {
+    "demo": "node server/index.mjs --demo",
+    "start": "node server/index.mjs --live",
+    "test": "node --test \"tests/*.test.mjs\""
+  },
+  "type": "module",
+  "version": "1.0.0"
+}
